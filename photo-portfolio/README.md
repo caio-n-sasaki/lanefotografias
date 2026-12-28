@@ -2,6 +2,23 @@
 
 This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
 
+## Fotos do portfólio
+
+O carrossel horizontal usa Swiper e lê somente `src/assets/portfolio/carrossel/`.
+As fotos são exibidas em formato retrato; no celular, deslize para os lados para
+navegar. Adicione ou remova fotos nessa pasta para atualizar os slides.
+
+A seção “Encontre seu momento” lê as outras pastas de `src/assets/portfolio/`.
+Organize as fotos por evento, por exemplo `Casamento Cecília e Hudson`,
+`Ensaio Gestante Darah`, `casamento-civil` ou `batizado`. O tipo é identificado
+pelo início do nome da pasta; fotos dentro de `carrossel` não aparecem nessa seção.
+
+São aceitos arquivos `.jpg`, `.jpeg`, `.png` e `.webp`. O nome do arquivo vira o
+título da foto: por exemplo, `um-dia-para-lembrar.jpg` aparece como “Um dia para
+lembrar”. As pastas de eventos podem ficar vazias até receberem fotos.
+
+A pasta `public/assets/perfil/` é reservada para a foto de perfil da fotógrafa.
+
 ## Available Scripts
 
 In the project directory, you can run:
