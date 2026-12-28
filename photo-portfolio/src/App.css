@@ -23,7 +23,7 @@
   font-family: 'Cormorant Garamond', Georgia, serif;
   font-size: 30px;
   font-weight: 600;
-  letter-spacing: -1.7px;
+  letter-spacing: -1px;
   line-height: 0.73;
   text-decoration: none;
 }
@@ -46,6 +46,7 @@
 
 .main-nav a,
 .header-cta,
+.site-footer .instagram-link,
 .site-footer > a:last-child {
   color: var(--ink);
   font-size: 11px;
@@ -56,6 +57,7 @@
 
 .main-nav a:hover,
 .header-cta:hover,
+.site-footer .instagram-link:hover,
 .site-footer > a:last-child:hover {
   color: var(--accent);
 }
@@ -355,6 +357,7 @@
 }
 
 .carousel-swiper {
+  border-radius: 8px;
   margin: 38px auto 0;
   max-width: 640px;
   overflow: hidden;
@@ -366,11 +369,10 @@
 }
 
 .featured-photo {
-  aspect-ratio: 4 / 5;
-  height: auto;
+  aspect-ratio: 2 / 3;
   cursor: grab;
+  height: auto;
   margin: 0 auto;
-  max-height: 800px;
   max-width: 640px;
   overflow: hidden;
   position: relative;
@@ -397,41 +399,12 @@
   cursor: grabbing;
 }
 
-.featured-photo::after {
-  background: linear-gradient(0deg, rgba(25, 21, 18, 0.63), transparent 43%);
-  content: '';
-  inset: 0;
-  pointer-events: none;
-  position: absolute;
-}
-
 .featured-photo img {
+  display: block;
   height: 100%;
   object-fit: cover;
   object-position: center 45%;
-  transition: opacity 250ms ease;
   width: 100%;
-}
-
-.featured-caption {
-  bottom: 36px;
-  color: white;
-  left: 40px;
-  position: absolute;
-  z-index: 1;
-}
-
-.featured-caption > span {
-  font-size: 9px;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-}
-
-.featured-caption h3 {
-  font-family: 'Cormorant Garamond', Georgia, serif;
-  font-size: 34px;
-  font-weight: 400;
-  margin: 7px 0 0;
 }
 
 .carousel-dots {
@@ -898,22 +871,13 @@
   }
 
   .featured-photo {
-    aspect-ratio: 4 / 5;
+    aspect-ratio: 2 / 3;
     height: auto;
     margin-top: 0;
     max-height: none;
     max-width: 640px;
     min-height: 0;
     width: min(100%, 640px);
-  }
-
-  .featured-caption {
-    bottom: 25px;
-    left: 23px;
-  }
-
-  .featured-caption h3 {
-    font-size: 29px;
   }
 
   .stories-section {

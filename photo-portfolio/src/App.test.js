@@ -148,7 +148,9 @@ test('advances the featured photo with the carousel controls', () => {
   render(<App />);
   const carousel = screen.getByRole('region', { name: 'Carrossel de fotos da fotógrafa' });
 
-  expect(carousel.querySelector('.swiper-slide-active img')).toHaveAttribute(
+  expect(within(carousel).queryByText('Carrossel')).not.toBeInTheDocument();
+  expect(within(carousel).queryByRole('heading', { name: 'Um dia para lembrar' })).not.toBeInTheDocument();
+  expect(carousel.querySelector('.featured-photo img')).toHaveAttribute(
     'src',
     '/assets/portfolio/carrossel/um-dia-para-lembrar.jpg'
   );
@@ -373,4 +375,13 @@ test('includes optional essay details in the WhatsApp message', () => {
     encodeURIComponent('Comentário: Prefiro receber o orçamento por mensagem.')
   );
   openWindow.mockRestore();
+});
+
+test('links to the photographer Instagram profile', () => {
+  render(<App />);
+
+  const instagramLink = screen.getByRole('link', { name: 'Instagram da Lane Fotografias' });
+  expect(instagramLink).toHaveAttribute('href', 'https://www.instagram.com/lanefotografias_/');
+  expect(instagramLink).toHaveAttribute('target', '_blank');
+  expect(instagramLink).toHaveAttribute('rel', 'noopener noreferrer');
 });

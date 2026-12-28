@@ -5,8 +5,9 @@ This project was bootstrapped with [Create React App](https://github.com/faceboo
 ## Fotos do portfólio
 
 O carrossel horizontal usa Swiper e lê somente `src/assets/portfolio/carrossel/`.
-As fotos são exibidas em formato retrato; no celular, deslize para os lados para
-navegar. Adicione ou remova fotos nessa pasta para atualizar os slides.
+Fotos em retrato mantêm sua proporção original; fotos em paisagem são recortadas
+para caber no quadro retrato. Não há texto sobreposto. No celular, deslize para os
+lados para navegar. Adicione ou remova fotos nessa pasta para atualizar os slides.
 
 A seção “Encontre seu momento” lê as outras pastas de `src/assets/portfolio/`.
 Organize as fotos por evento, por exemplo `Casamento Cecília e Hudson`,

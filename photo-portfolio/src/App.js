@@ -77,6 +77,24 @@ function TimeField({ label, name }) {
   );
 }
 
+function CarouselPhoto({ photo }) {
+  const [aspectRatio, setAspectRatio] = useState('2 / 3');
+
+  function handleImageLoad(event) {
+    const { naturalWidth, naturalHeight } = event.currentTarget;
+
+    if (naturalWidth && naturalHeight && naturalWidth <= naturalHeight) {
+      setAspectRatio(`${naturalWidth} / ${naturalHeight}`);
+    }
+  }
+
+  return (
+    <div className="featured-photo" style={{ aspectRatio }}>
+      <img src={photo.image} alt={photo.alt} draggable="false" onLoad={handleImageLoad} />
+    </div>
+  );
+}
+
 function App() {
   const [activePhoto, setActivePhoto] = useState(0);
   const [activeCategory, setActiveCategory] = useState('Todos');
@@ -164,7 +182,7 @@ function App() {
     <div className="App">
       <header className="site-header">
         <a className="wordmark" href="#inicio" aria-label="Lane Fotografias — início">
-          lane<span>fotografias</span>
+          Lane<span>fotografias</span>
         </a>
         <nav className="main-nav" aria-label="Navegação principal">
           <a href="#sobre">Sobre</a>
@@ -259,6 +277,7 @@ function App() {
                 aria-label="Carrossel de fotos da fotógrafa"
                 slidesPerView={1}
                 loop={carouselPhotos.length > 1}
+                autoHeight
                 grabCursor={carouselPhotos.length > 1}
                 onSwiper={(swiper) => {
                   swiperRef.current = swiper;
@@ -267,13 +286,7 @@ function App() {
               >
                 {carouselPhotos.map((photo) => (
                   <SwiperSlide key={photo.id}>
-                    <div className="featured-photo">
-                      <img src={photo.image} alt={photo.alt} draggable="false" />
-                      <div className="featured-caption">
-                        <span>{photo.category}</span>
-                        <h3>{photo.title}</h3>
-                      </div>
-                    </div>
+                    <CarouselPhoto photo={photo} />
                   </SwiperSlide>
                 ))}
               </Swiper>
@@ -515,8 +528,17 @@ function App() {
       </main>
 
       <footer className="site-footer">
-        <a className="wordmark" href="#inicio">lane<span>fotografias</span></a>
+        <a className="wordmark" href="#inicio">Lane<span>fotografias</span></a>
         <p>Feito com carinho, para guardar o que importa. <span>♡</span></p>
+        <a
+          className="instagram-link"
+          href="https://www.instagram.com/lanefotografias_/"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Instagram da Lane Fotografias"
+        >
+          Instagram ↗
+        </a>
         <a href="#inicio">Voltar ao início ↑</a>
       </footer>
     </div>
