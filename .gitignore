@@ -1,3 +1,4 @@
 **/node_modules/
 /photo-portfolio/build/
+/photo-portfolio/src/generated-assets/
 /package-lock.json

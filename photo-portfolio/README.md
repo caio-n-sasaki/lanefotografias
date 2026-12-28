@@ -4,7 +4,16 @@ This project was bootstrapped with [Create React App](https://github.com/faceboo
 
 ## Fotos do portfólio
 
-O carrossel horizontal usa Swiper e lê somente `src/assets/portfolio/carrossel/`.
+Coloque a foto de perfil em `src/assets/profile_picture.jpg`. As fotos do
+carrossel vão em `src/assets/portfolio/carrossel/`; as outras fotos vão em
+pastas por evento dentro de `src/assets/portfolio/`.
+
+Antes de iniciar ou compilar, o projeto gera cópias WebP otimizadas em
+`src/generated-assets/`. Os originais não são alterados; essa pasta é gerada
+automaticamente e ignorada pelo Git. Para otimizar manualmente, execute
+`npm run optimize:images`. Reinicie `npm start` após adicionar ou remover fotos.
+
+O carrossel horizontal usa Swiper.
 Fotos em retrato mantêm sua proporção original; fotos em paisagem são recortadas
 para caber no quadro retrato. Não há texto sobreposto. No celular, deslize para os
 lados para navegar. Adicione ou remova fotos nessa pasta para atualizar os slides.
@@ -17,8 +26,6 @@ pelo início do nome da pasta; fotos dentro de `carrossel` não aparecem nessa s
 São aceitos arquivos `.jpg`, `.jpeg`, `.png` e `.webp`. O nome do arquivo vira o
 título da foto: por exemplo, `um-dia-para-lembrar.jpg` aparece como “Um dia para
 lembrar”. As pastas de eventos podem ficar vazias até receberem fotos.
-
-A pasta `public/assets/perfil/` é reservada para a foto de perfil da fotógrafa.
 
 ## Available Scripts
 

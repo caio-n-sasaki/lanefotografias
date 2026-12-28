@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Swiper, SwiperSlide } from 'swiper/react';
+import profilePicture from './generated-assets/profile_picture.webp';
 import carouselPhotos from './carouselPhotos';
 import portfolioPhotos, { eventTypes } from './portfolioPhotos';
 import './App.css';
@@ -214,8 +215,8 @@ function App() {
           <div
             className="hero-image"
             role="img"
-            aria-label="Um momento especial registrado pela Lane"
-            style={{ backgroundImage: "linear-gradient(0deg, rgba(38, 31, 25, 0.23), transparent 34%), url('/assets/capa.jpg')" }}
+            aria-label="Retrato da fotógrafa Lane"
+            style={{ '--hero-photo': `url("${profilePicture}")` }}
           >
             <div className="hero-image-caption">
               <span>AFETO EM CADA DETALHE</span>

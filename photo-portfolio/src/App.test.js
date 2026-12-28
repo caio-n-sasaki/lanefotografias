@@ -1,6 +1,7 @@
 import { fireEvent, render, screen, within } from '@testing-library/react';
 
 jest.mock('swiper/css', () => ({}), { virtual: true });
+jest.mock('./generated-assets/profile_picture.webp', () => '/assets/profile_picture.webp', { virtual: true });
 
 jest.mock(
   'swiper/react',
@@ -123,6 +124,13 @@ jest.mock('./carouselPhotos', () => ({
 }));
 
 import App from './App';
+
+test('uses the optimized profile photo in the hero', () => {
+  render(<App />);
+
+  const heroImage = screen.getByRole('img', { name: 'Retrato da fotógrafa Lane' });
+  expect(heroImage.style.getPropertyValue('--hero-photo')).toContain('profile_picture.webp');
+});
 
 test('shows portfolio event types and filters stories by category', () => {
   render(<App />);

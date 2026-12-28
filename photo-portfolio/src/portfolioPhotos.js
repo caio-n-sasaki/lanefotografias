@@ -19,7 +19,7 @@ const photoCategoryOrder = [
 ];
 
 const imageContext = require.context(
-  './assets/portfolio',
+  './generated-assets/portfolio',
   true,
   /\.(jpe?g|png|webp)$/i
 );

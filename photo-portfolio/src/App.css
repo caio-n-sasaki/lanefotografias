@@ -189,10 +189,14 @@
 }
 
 .hero-image {
+  align-self: center;
+  aspect-ratio: 1 / 1;
+  background-image: linear-gradient(0deg, rgba(38, 31, 25, 0.23), transparent 34%), var(--hero-photo);
   background-position: center 46%;
   background-size: cover;
-  min-height: 520px;
+  border-radius: 8px;
   position: relative;
+  width: 100%;
 }
 
 .hero-image-caption {
@@ -804,10 +808,6 @@
   .hero-note {
     font-size: 14px;
     margin-top: 30px;
-  }
-
-  .hero-image {
-    min-height: 390px;
   }
 
   .hero-image-stamp {

@@ -1,7 +1,7 @@
 import { titleFromFileName } from './photoUtils';
 
 const imageContext = require.context(
-  './assets/portfolio/carrossel',
+  './generated-assets/portfolio/carrossel',
   false,
   /\.(jpe?g|png|webp)$/i
 );
