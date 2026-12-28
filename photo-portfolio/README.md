@@ -4,6 +4,10 @@ This project was bootstrapped with [Create React App](https://github.com/faceboo
 
 ## Fotos do portfólio
 
+Este app usa Create React App (`react-scripts`). O campo `homepage`
+no `package.json` configura os caminhos dos arquivos para o GitHub Pages do
+repositório `caio-n-sasaki/lanefotografias`; publique o conteúdo de `build/`.
+
 Coloque a foto de perfil em `src/assets/profile_picture.jpg`. As fotos do
 carrossel vão em `src/assets/portfolio/carrossel/`; as outras fotos vão em
 pastas por evento dentro de `src/assets/portfolio/`.
