@@ -7,7 +7,7 @@ This project was bootstrapped with [Create React App](https://github.com/faceboo
 Este app usa Create React App (`react-scripts`). O campo `homepage`
 no `package.json` configura os caminhos dos arquivos para o GitHub Pages do
 repositório `caio-n-sasaki/lanefotografias`. O workflow
-[deploy.yml](../.github/workflows/deploy.yml) instala e compila o projeto nesta
+[static.yml](../.github/workflows/static.yml) instala e compila o projeto nesta
 pasta e publica `build/` ao receber push em `main`. Em **Settings > Pages**,
 selecione **GitHub Actions** como fonte de publicação.
 
