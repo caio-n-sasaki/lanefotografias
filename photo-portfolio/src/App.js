@@ -9,6 +9,7 @@ import 'swiper/css';
 const whatsappPhone = '5535997426858';
 
 const categories = ['Todos', ...eventTypes];
+const isStoriesSectionEnabled = false;
 
 function formatDateForMessage(date) {
   const [year, month, day] = date.split('-');
@@ -249,11 +250,11 @@ function App() {
                 <div className="carousel-controls" aria-label="Controles do carrossel">
                   <button
                     type="button"
-                    className="carousel-button"
+                    className="carousel-button carousel-button-previous"
                     onClick={() => swiperRef.current && swiperRef.current.slidePrev()}
                     aria-label="Foto anterior"
                   >
-                    ←
+                    <span className="carousel-button-icon" aria-hidden="true">→</span>
                   </button>
                   <button
                     type="button"
@@ -261,7 +262,7 @@ function App() {
                     onClick={() => swiperRef.current && swiperRef.current.slideNext()}
                     aria-label="Próxima foto"
                   >
-                    →
+                    <span className="carousel-button-icon" aria-hidden="true">→</span>
                   </button>
                 </div>
               )}
@@ -312,47 +313,49 @@ function App() {
           </div>
         </section>
 
-        <section className="stories-section section-wrap" aria-labelledby="stories-title">
-          <div className="section-heading stories-heading">
-            <div>
-              <p className="eyebrow"><span /> CADA FASE, UMA HISTÓRIA</p>
-              <h2 id="stories-title">Encontre seu <em>momento.</em></h2>
+        {isStoriesSectionEnabled && (
+          <section className="stories-section section-wrap" aria-labelledby="stories-title">
+            <div className="section-heading stories-heading">
+              <div>
+                <p className="eyebrow"><span /> CADA FASE, UMA HISTÓRIA</p>
+                <h2 id="stories-title">Encontre seu <em>momento.</em></h2>
+              </div>
+              <p className="section-description">
+                Celebrações e encontros especiais, fotografados com verdade e leveza.
+              </p>
             </div>
-            <p className="section-description">
-              Celebrações e encontros especiais, fotografados com verdade e leveza.
-            </p>
-          </div>
 
-          <div className="category-list" aria-label="Filtrar por tipo de evento">
-            {categories.map((category) => (
-              <button
-                key={category}
-                type="button"
-                className={activeCategory === category ? 'category-chip is-active' : 'category-chip'}
-                onClick={() => setActiveCategory(category)}
-                aria-pressed={activeCategory === category}
-              >
-                {category}
-              </button>
-            ))}
-          </div>
+            <div className="category-list" aria-label="Filtrar por tipo de evento">
+              {categories.map((category) => (
+                <button
+                  key={category}
+                  type="button"
+                  className={activeCategory === category ? 'category-chip is-active' : 'category-chip'}
+                  onClick={() => setActiveCategory(category)}
+                  aria-pressed={activeCategory === category}
+                >
+                  {category}
+                </button>
+              ))}
+            </div>
 
-          <div className="story-grid">
-            {visiblePhotos.map((photo, index) => (
-              <article className={`story-card story-card-${index + 1}`} key={photo.id}>
-                <div className="story-image">
-                  <img src={photo.image} alt={photo.alt} loading="lazy" />
-                  <span className="story-arrow" aria-hidden="true">↗</span>
-                </div>
-                <p>{photo.category}</p>
-                <h3>{photo.title}</h3>
-              </article>
-            ))}
-            {visiblePhotos.length === 0 && (
-              <p className="empty-stories">Novas histórias desta categoria em breve.</p>
-            )}
-          </div>
-        </section>
+            <div className="story-grid">
+              {visiblePhotos.map((photo, index) => (
+                <article className={`story-card story-card-${index + 1}`} key={photo.id}>
+                  <div className="story-image">
+                    <img src={photo.image} alt={photo.alt} loading="lazy" />
+                    <span className="story-arrow" aria-hidden="true">↗</span>
+                  </div>
+                  <p>{photo.category}</p>
+                  <h3>{photo.title}</h3>
+                </article>
+              ))}
+              {visiblePhotos.length === 0 && (
+                <p className="empty-stories">Novas histórias desta categoria em breve.</p>
+              )}
+            </div>
+          </section>
+        )}
 
         <section className="booking-section" id="contato">
           <div className="booking-inner section-wrap">

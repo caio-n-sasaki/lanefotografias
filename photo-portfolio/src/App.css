@@ -355,6 +355,15 @@
   width: 42px;
 }
 
+.carousel-button-icon {
+  display: block;
+  line-height: 1;
+}
+
+.carousel-button-previous .carousel-button-icon {
+  transform: rotate(180deg);
+}
+
 .carousel-button:hover {
   background: var(--ink);
   color: white;

@@ -132,24 +132,10 @@ test('uses the optimized profile photo in the hero', () => {
   expect(heroImage.style.getPropertyValue('--hero-photo')).toContain('profile_picture.webp');
 });
 
-test('shows portfolio event types and filters stories by category', () => {
+test('keeps the event stories section hidden until it is enabled', () => {
   render(<App />);
 
-  expect(screen.getByRole('heading', { name: /histórias reais/i })).toBeInTheDocument();
-  expect(screen.getAllByRole('article')).toHaveLength(4);
-  expect(screen.getByRole('button', { name: 'Casamento Civil' })).toBeInTheDocument();
-  expect(screen.getByRole('button', { name: 'Batizado' })).toBeInTheDocument();
-
-  fireEvent.click(screen.getByRole('button', { name: 'Ensaio' }));
-
-  expect(screen.getAllByRole('article')).toHaveLength(2);
-  const stories = screen.getByRole('region', { name: 'Encontre seu momento.' });
-  expect(within(stories).getByRole('heading', { name: 'A beleza de esperar' })).toBeInTheDocument();
-  expect(within(stories).getByRole('heading', { name: 'Pequenos começos' })).toBeInTheDocument();
-
-  fireEvent.click(screen.getByRole('button', { name: 'Outro tipo de evento' }));
-  expect(screen.queryAllByRole('article')).toHaveLength(0);
-  expect(screen.getByText('Novas histórias desta categoria em breve.')).toBeInTheDocument();
+  expect(screen.queryByRole('region', { name: 'Encontre seu momento.' })).not.toBeInTheDocument();
 });
 
 test('advances the featured photo with the carousel controls', () => {
