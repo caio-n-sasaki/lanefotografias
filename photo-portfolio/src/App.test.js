@@ -282,17 +282,53 @@ test('formats mobile time entry in 24-hour format', () => {
   }
 });
 
-test('validates desktop time with the native time input', () => {
+test('allows an empty desktop time and accepts a valid time', () => {
   render(<App />);
   fireEvent.change(screen.getByLabelText('Tipo de evento'), { target: { value: 'Casamento' } });
 
   const timeInput = screen.getByLabelText('Horário da cerimônia');
   expect(timeInput).toHaveAttribute('type', 'time');
-  fireEvent.change(timeInput, { target: { value: '25:30' } });
-  expect(timeInput).toBeInvalid();
+  expect(timeInput).toBeValid();
 
   fireEvent.change(timeInput, { target: { value: '14:30' } });
   expect(timeInput).toBeValid();
+});
+
+test('allows a general WhatsApp contact without filling event details', () => {
+  const openWindow = jest.spyOn(window, 'open').mockImplementation(() => null);
+  render(<App />);
+
+  fireEvent.click(screen.getByRole('button', { name: /continuar pelo whatsapp/i }));
+
+  const whatsappUrl = openWindow.mock.calls[0][0];
+  expect(whatsappUrl).toContain(
+    encodeURIComponent('Oi, Lane! Gostaria de conversar com você.')
+  );
+  expect(whatsappUrl).not.toContain(encodeURIComponent('Meu nome:'));
+  expect(whatsappUrl).not.toContain('null');
+  openWindow.mockRestore();
+});
+
+test('sends only the filled fields for a partially completed event', () => {
+  const openWindow = jest.spyOn(window, 'open').mockImplementation(() => null);
+  render(<App />);
+
+  fireEvent.change(screen.getByLabelText('Tipo de evento'), {
+    target: { value: 'Casamento Civil' },
+  });
+  fireEvent.change(screen.getByLabelText('Local'), {
+    target: { value: 'Lavras/MG' },
+  });
+  fireEvent.click(screen.getByRole('button', { name: /continuar pelo whatsapp/i }));
+
+  const whatsappUrl = openWindow.mock.calls[0][0];
+  const message = decodeURIComponent(whatsappUrl.split('text=')[1]);
+  expect(message).toContain('Evento: Casamento Civil');
+  expect(message).toContain('Local: Lavras/MG');
+  expect(message).not.toContain('Data:');
+  expect(message).not.toContain('Horário:');
+  expect(message).not.toContain('Meu nome:');
+  openWindow.mockRestore();
 });
 
 test('opens WhatsApp with the wedding details in a prepared message', () => {

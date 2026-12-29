@@ -71,7 +71,6 @@ function TimeField({ label, name }) {
         pattern={isMobile ? '([01][0-9]|2[0-3]):[0-5][0-9]' : undefined}
         title={isMobile ? 'Informe um horário válido entre 00:00 e 23:59.' : undefined}
         maxLength={isMobile ? 5 : undefined}
-        required
       />
       {isMobile && <span className="time-format-note">Formato 24h. Digite 4 números (ex.: 1430).</span>}
     </label>
@@ -118,57 +117,54 @@ function App() {
     event.preventDefault();
 
     const formData = new FormData(event.currentTarget);
-    const message = [
-      'Oi, Lane! Gostaria de consultar a disponibilidade para um evento.',
-      '',
-      `Meu nome: ${formData.get('name')}`,
-      `Evento: ${formData.get('event')}`,
-    ];
+    const eventType = formData.get('event');
+    const message = ['Oi, Lane! Gostaria de conversar com você.'];
+    const addField = (label, fieldName, formatValue = (value) => value) => {
+      const value = formData.get(fieldName);
 
-    if (selectedEvent === 'Casamento') {
-      message.push(
-        `Data da cerimônia: ${formatDateForMessage(formData.get('weddingDate'))}`,
-        `Horário da cerimônia: ${formData.get('weddingTime')}`,
-        `Local do making of da noiva: ${formData.get('makingOfLocation')}`,
-        `Local da cerimônia: ${formData.get('ceremonyLocation')}`,
-        `Local da recepção: ${formData.get('receptionLocation')}`
-      );
-    } else if (selectedEvent === 'Casamento Civil') {
-      message.push(
-        `Data: ${formatDateForMessage(formData.get('civilDate'))}`,
-        `Horário: ${formData.get('civilTime')}`,
-        `Local: ${formData.get('civilLocation')}`
-      );
-    } else if (selectedEvent === 'Batizado') {
-      message.push(
-        `Data: ${formatDateForMessage(formData.get('baptismDate'))}`,
-        `Horário: ${formData.get('baptismTime')}`,
-        `Local: ${formData.get('baptismLocation')}`
-      );
-    } else if (selectedEvent === 'Aniversário') {
-      message.push(
-        `Tipo de aniversário: ${formData.get('anniversaryType')}`,
-        `Data: ${formatDateForMessage(formData.get('anniversaryDate'))}`,
-        `Horário: ${formData.get('anniversaryTime')}`,
-        `Local: ${formData.get('anniversaryLocation')}`
-      );
-    } else if (selectedEvent === 'Ensaio') {
-      message.push(`Tipo do ensaio: ${formData.get('sessionType')}`);
-      if (formData.get('sessionDetails')) {
-        message.push(`Sobre o ensaio: ${formData.get('sessionDetails')}`);
+      if (typeof value !== 'string' || !value.trim()) {
+        return;
       }
-    } else if (selectedEvent === 'Outro tipo de evento') {
-      message.push(
-        `Data: ${formatDateForMessage(formData.get('otherDate'))}`,
-        `Horário: ${formData.get('otherTime')}`,
-        `Local: ${formData.get('otherLocation')}`,
-        `Descrição do evento: ${formData.get('description')}`
-      );
+
+      if (message.length === 1) {
+        message.push('');
+      }
+      message.push(`${label}: ${formatValue(value.trim())}`);
+    };
+
+    addField('Meu nome', 'name');
+    addField('Evento', 'event');
+
+    if (eventType === 'Casamento') {
+      addField('Data da cerimônia', 'weddingDate', formatDateForMessage);
+      addField('Horário da cerimônia', 'weddingTime');
+      addField('Local do making of da noiva', 'makingOfLocation');
+      addField('Local da cerimônia', 'ceremonyLocation');
+      addField('Local da recepção', 'receptionLocation');
+    } else if (eventType === 'Casamento Civil') {
+      addField('Data', 'civilDate', formatDateForMessage);
+      addField('Horário', 'civilTime');
+      addField('Local', 'civilLocation');
+    } else if (eventType === 'Batizado') {
+      addField('Data', 'baptismDate', formatDateForMessage);
+      addField('Horário', 'baptismTime');
+      addField('Local', 'baptismLocation');
+    } else if (eventType === 'Aniversário') {
+      addField('Tipo de aniversário', 'anniversaryType');
+      addField('Data', 'anniversaryDate', formatDateForMessage);
+      addField('Horário', 'anniversaryTime');
+      addField('Local', 'anniversaryLocation');
+    } else if (eventType === 'Ensaio') {
+      addField('Tipo do ensaio', 'sessionType');
+      addField('Sobre o ensaio', 'sessionDetails');
+    } else if (eventType === 'Outro tipo de evento') {
+      addField('Data', 'otherDate', formatDateForMessage);
+      addField('Horário', 'otherTime');
+      addField('Local', 'otherLocation');
+      addField('Descrição do evento', 'description');
     }
 
-    if (formData.get('clientComment')) {
-      message.push(`Comentário: ${formData.get('clientComment')}`);
-    }
+    addField('Comentário', 'clientComment');
 
     const messageText = message.join('\n');
 
@@ -375,11 +371,11 @@ function App() {
 
             <form className="booking-form" onSubmit={handleBookingSubmit}>
               <div className="form-heading">
-                <p>Me conte sobre o seu evento</p>
+                <p>Vamos conversar?</p>
               </div>
               <label>
                 Seu nome
-                <input type="text" name="name" placeholder="Como posso te chamar?" autoComplete="name" required />
+                <input type="text" name="name" placeholder="Como posso te chamar?" autoComplete="name" />
               </label>
               <label>
                 Tipo de evento
@@ -387,7 +383,6 @@ function App() {
                   name="event"
                   value={selectedEvent}
                   onChange={(event) => setSelectedEvent(event.target.value)}
-                  required
                 >
                   <option value="" disabled>Escolha uma opção</option>
                   {eventTypes.map((eventType) => (
@@ -400,21 +395,21 @@ function App() {
                   <div className="form-row">
                     <label>
                       Data da cerimônia
-                      <input type="date" name="weddingDate" max={maxEventDate} required />
+                      <input type="date" name="weddingDate" max={maxEventDate} />
                     </label>
                     <TimeField label="Horário da cerimônia" name="weddingTime" />
                   </div>
                   <label>
                     Local do making of da noiva
-                    <input type="text" name="makingOfLocation" placeholder="Espaço, endereço, cidade/UF" required />
+                    <input type="text" name="makingOfLocation" placeholder="Espaço, endereço, cidade/UF" />
                   </label>
                   <label>
                     Local da cerimônia
-                    <input type="text" name="ceremonyLocation" placeholder="Espaço, endereço, cidade/UF" required />
+                    <input type="text" name="ceremonyLocation" placeholder="Espaço, endereço, cidade/UF" />
                   </label>
                   <label>
                     Local da recepção
-                    <input type="text" name="receptionLocation" placeholder="Espaço, endereço, cidade/UF" required />
+                    <input type="text" name="receptionLocation" placeholder="Espaço, endereço, cidade/UF" />
                   </label>
                 </>
               )}
@@ -423,13 +418,13 @@ function App() {
                   <div className="form-row">
                     <label>
                       Data
-                      <input type="date" name="civilDate" max={maxEventDate} required />
+                      <input type="date" name="civilDate" max={maxEventDate} />
                     </label>
                     <TimeField label="Horário" name="civilTime" />
                   </div>
                   <label>
                     Local
-                    <input type="text" name="civilLocation" placeholder="Espaço, endereço, cidade/UF" required />
+                    <input type="text" name="civilLocation" placeholder="Espaço, endereço, cidade/UF" />
                   </label>
                 </>
               )}
@@ -438,13 +433,13 @@ function App() {
                   <div className="form-row">
                     <label>
                       Data
-                      <input type="date" name="baptismDate" max={maxEventDate} required />
+                      <input type="date" name="baptismDate" max={maxEventDate} />
                     </label>
                     <TimeField label="Horário" name="baptismTime" />
                   </div>
                   <label>
                     Local
-                    <input type="text" name="baptismLocation" placeholder="Espaço, endereço, cidade/UF" required />
+                    <input type="text" name="baptismLocation" placeholder="Espaço, endereço, cidade/UF" />
                   </label>
                 </>
               )}
@@ -452,7 +447,7 @@ function App() {
                 <>
                   <label>
                     Tipo de aniversário
-                    <select name="anniversaryType" defaultValue="" required>
+                    <select name="anniversaryType" defaultValue="">
                       <option value="" disabled>Escolha uma opção</option>
                       <option>15 anos</option>
                       <option>Infantil</option>
@@ -462,13 +457,13 @@ function App() {
                   <div className="form-row">
                     <label>
                       Data
-                      <input type="date" name="anniversaryDate" max={maxEventDate} required />
+                      <input type="date" name="anniversaryDate" max={maxEventDate} />
                     </label>
                     <TimeField label="Horário" name="anniversaryTime" />
                   </div>
                   <label>
                     Local
-                    <input type="text" name="anniversaryLocation" placeholder="Espaço, endereço, cidade/UF" required />
+                    <input type="text" name="anniversaryLocation" placeholder="Espaço, endereço, cidade/UF" />
                   </label>
                 </>
               )}
@@ -476,7 +471,7 @@ function App() {
                 <>
                   <label>
                     Tipo do ensaio
-                    <select name="sessionType" defaultValue="" required>
+                    <select name="sessionType" defaultValue="">
                       <option value="" disabled>Escolha uma opção</option>
                       <option>Casual</option>
                       <option>Corporativo</option>
@@ -497,17 +492,17 @@ function App() {
                   <div className="form-row">
                     <label>
                       Data
-                      <input type="date" name="otherDate" max={maxEventDate} required />
+                      <input type="date" name="otherDate" max={maxEventDate} />
                     </label>
                     <TimeField label="Horário" name="otherTime" />
                   </div>
                   <label>
                     Local
-                    <input type="text" name="otherLocation" placeholder="Espaço, endereço, cidade/UF" required />
+                    <input type="text" name="otherLocation" placeholder="Espaço, endereço, cidade/UF" />
                   </label>
                   <label>
                     Descrição do evento
-                    <textarea name="description" rows="3" placeholder="Conte um pouco sobre o evento" required />
+                    <textarea name="description" rows="3" placeholder="Conte um pouco sobre o evento" />
                   </label>
                 </>
               )}
@@ -522,7 +517,7 @@ function App() {
               <button className="button button-dark form-submit" type="submit">
                 Continuar pelo WhatsApp <span aria-hidden="true">↗</span>
               </button>
-              <p className="form-note">Sua mensagem será preparada no WhatsApp para você enviar.</p>
+              <p className="form-note">Todos os campos são opcionais; sua mensagem será preparada no WhatsApp.</p>
             </form>
           </div>
         </section>
