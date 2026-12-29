@@ -6,7 +6,10 @@ This project was bootstrapped with [Create React App](https://github.com/faceboo
 
 Este app usa Create React App (`react-scripts`). O campo `homepage`
 no `package.json` configura os caminhos dos arquivos para o GitHub Pages do
-repositório `caio-n-sasaki/lanefotografias`; publique o conteúdo de `build/`.
+repositório `caio-n-sasaki/lanefotografias`. O workflow
+[deploy.yml](../.github/workflows/deploy.yml) instala e compila o projeto nesta
+pasta e publica `build/` ao receber push em `main`. Em **Settings > Pages**,
+selecione **GitHub Actions** como fonte de publicação.
 
 Coloque a foto de perfil em `src/assets/profile_picture.jpg`. As fotos do
 carrossel vão em `src/assets/portfolio/carrossel/`; as outras fotos vão em
